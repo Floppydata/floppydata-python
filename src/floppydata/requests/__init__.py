@@ -23,6 +23,15 @@ from .rotating_proxy_balance_non_expiring import RotatingProxyBalanceNonExpiring
 from .rotating_proxy_balance_non_expiring_traffic import RotatingProxyBalanceNonExpiringTrafficParams
 from .rotating_proxy_balance_total import RotatingProxyBalanceTotalParams
 from .rotating_proxy_balance_total_traffic import RotatingProxyBalanceTotalTrafficParams
+from .rotating_proxy_balance_with_owner import RotatingProxyBalanceWithOwnerParams
+from .rotating_proxy_balance_with_owner_expiring import RotatingProxyBalanceWithOwnerExpiringParams
+from .rotating_proxy_balance_with_owner_expiring_traffic import RotatingProxyBalanceWithOwnerExpiringTrafficParams
+from .rotating_proxy_balance_with_owner_non_expiring import RotatingProxyBalanceWithOwnerNonExpiringParams
+from .rotating_proxy_balance_with_owner_non_expiring_traffic import (
+    RotatingProxyBalanceWithOwnerNonExpiringTrafficParams,
+)
+from .rotating_proxy_balance_with_owner_total import RotatingProxyBalanceWithOwnerTotalParams
+from .rotating_proxy_balance_with_owner_total_traffic import RotatingProxyBalanceWithOwnerTotalTrafficParams
 from .rotating_proxy_connection import RotatingProxyConnectionParams
 from .rotating_proxy_request_event import RotatingProxyRequestEventParams
 from .rotating_proxy_traffic_usage import RotatingProxyTrafficUsageParams
@@ -64,6 +73,13 @@ __all__ = [
     "RotatingProxyBalanceParams",
     "RotatingProxyBalanceTotalParams",
     "RotatingProxyBalanceTotalTrafficParams",
+    "RotatingProxyBalanceWithOwnerExpiringParams",
+    "RotatingProxyBalanceWithOwnerExpiringTrafficParams",
+    "RotatingProxyBalanceWithOwnerNonExpiringParams",
+    "RotatingProxyBalanceWithOwnerNonExpiringTrafficParams",
+    "RotatingProxyBalanceWithOwnerParams",
+    "RotatingProxyBalanceWithOwnerTotalParams",
+    "RotatingProxyBalanceWithOwnerTotalTrafficParams",
     "RotatingProxyConnectionParams",
     "RotatingProxyRequestEventParams",
     "RotatingProxyTrafficUsageLast30DaysParams",

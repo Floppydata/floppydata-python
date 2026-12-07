@@ -765,7 +765,7 @@ client.rotating_proxy.list_rotating_proxy_locations(
 </dl>
 </details>
 
-<details><summary><code>client.rotating_proxy.<a href="src/floppydata/rotating_proxy/client.py">get_rotating_proxy_balance</a>() -> RotatingProxyBalance</code></summary>
+<details><summary><code>client.rotating_proxy.<a href="src/floppydata/rotating_proxy/client.py">get_rotating_proxy_balance</a>() -> RotatingProxyBalanceWithOwner</code></summary>
 <dl>
 <dd>
 
@@ -777,7 +777,7 @@ client.rotating_proxy.list_rotating_proxy_locations(
 <dl>
 <dd>
 
-Returns rotating proxy traffic balance only. For account-level balances across products, use /v2/account/balances.
+Returns rotating proxy traffic balance and the email of the account that owns the API key. For account-level balances across products, use /v2/account/balances.
 </dd>
 </dl>
 </dd>
@@ -1795,7 +1795,7 @@ client.cloud_browser.stop_browser_session(
 <dl>
 <dd>
 
-Returns a fresh live-view URL. It is rejected while a CDP relay is connected.
+Returns the live-view URL issued when the session started. It is rejected while a CDP relay is connected.
 </dd>
 </dl>
 </dd>

@@ -24,7 +24,7 @@ from ..requests.get_rotating_proxy_usage_request_to import GetRotatingProxyUsage
 from ..requests.list_rotating_proxy_requests_request_from import ListRotatingProxyRequestsRequestFromParams
 from ..requests.list_rotating_proxy_requests_request_to import ListRotatingProxyRequestsRequestToParams
 from ..types.api_error_body import ApiErrorBody
-from ..types.rotating_proxy_balance import RotatingProxyBalance
+from ..types.rotating_proxy_balance_with_owner import RotatingProxyBalanceWithOwner
 from .types.build_rotating_proxy_connection_request_protocol import BuildRotatingProxyConnectionRequestProtocol
 from .types.build_rotating_proxy_connection_request_type import BuildRotatingProxyConnectionRequestType
 from .types.build_rotating_proxy_connection_response import BuildRotatingProxyConnectionResponse
@@ -753,9 +753,9 @@ class RawRotatingProxyClient:
 
     def get_rotating_proxy_balance(
         self, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> HttpResponse[RotatingProxyBalance]:
+    ) -> HttpResponse[RotatingProxyBalanceWithOwner]:
         """
-        Returns rotating proxy traffic balance only. For account-level balances across products, use /v2/account/balances.
+        Returns rotating proxy traffic balance and the email of the account that owns the API key. For account-level balances across products, use /v2/account/balances.
 
         Parameters
         ----------
@@ -764,7 +764,7 @@ class RawRotatingProxyClient:
 
         Returns
         -------
-        HttpResponse[RotatingProxyBalance]
+        HttpResponse[RotatingProxyBalanceWithOwner]
             Rotating proxy traffic balance.
         """
         _response = self._client_wrapper.httpx_client.request(
@@ -775,9 +775,9 @@ class RawRotatingProxyClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    RotatingProxyBalance,
+                    RotatingProxyBalanceWithOwner,
                     parse_obj_as(
-                        type_=RotatingProxyBalance,  # type: ignore
+                        type_=RotatingProxyBalanceWithOwner,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1925,9 +1925,9 @@ class AsyncRawRotatingProxyClient:
 
     async def get_rotating_proxy_balance(
         self, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> AsyncHttpResponse[RotatingProxyBalance]:
+    ) -> AsyncHttpResponse[RotatingProxyBalanceWithOwner]:
         """
-        Returns rotating proxy traffic balance only. For account-level balances across products, use /v2/account/balances.
+        Returns rotating proxy traffic balance and the email of the account that owns the API key. For account-level balances across products, use /v2/account/balances.
 
         Parameters
         ----------
@@ -1936,7 +1936,7 @@ class AsyncRawRotatingProxyClient:
 
         Returns
         -------
-        AsyncHttpResponse[RotatingProxyBalance]
+        AsyncHttpResponse[RotatingProxyBalanceWithOwner]
             Rotating proxy traffic balance.
         """
         _response = await self._client_wrapper.httpx_client.request(
@@ -1947,9 +1947,9 @@ class AsyncRawRotatingProxyClient:
         try:
             if 200 <= _response.status_code < 300:
                 _data = typing.cast(
-                    RotatingProxyBalance,
+                    RotatingProxyBalanceWithOwner,
                     parse_obj_as(
-                        type_=RotatingProxyBalance,  # type: ignore
+                        type_=RotatingProxyBalanceWithOwner,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

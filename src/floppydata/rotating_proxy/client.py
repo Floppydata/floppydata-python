@@ -8,7 +8,7 @@ from ..requests.get_rotating_proxy_usage_request_from import GetRotatingProxyUsa
 from ..requests.get_rotating_proxy_usage_request_to import GetRotatingProxyUsageRequestToParams
 from ..requests.list_rotating_proxy_requests_request_from import ListRotatingProxyRequestsRequestFromParams
 from ..requests.list_rotating_proxy_requests_request_to import ListRotatingProxyRequestsRequestToParams
-from ..types.rotating_proxy_balance import RotatingProxyBalance
+from ..types.rotating_proxy_balance_with_owner import RotatingProxyBalanceWithOwner
 from .raw_client import AsyncRawRotatingProxyClient, RawRotatingProxyClient
 from .types.build_rotating_proxy_connection_request_protocol import BuildRotatingProxyConnectionRequestProtocol
 from .types.build_rotating_proxy_connection_request_type import BuildRotatingProxyConnectionRequestType
@@ -250,9 +250,9 @@ class RotatingProxyClient:
 
     def get_rotating_proxy_balance(
         self, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> RotatingProxyBalance:
+    ) -> RotatingProxyBalanceWithOwner:
         """
-        Returns rotating proxy traffic balance only. For account-level balances across products, use /v2/account/balances.
+        Returns rotating proxy traffic balance and the email of the account that owns the API key. For account-level balances across products, use /v2/account/balances.
 
         Parameters
         ----------
@@ -261,7 +261,7 @@ class RotatingProxyClient:
 
         Returns
         -------
-        RotatingProxyBalance
+        RotatingProxyBalanceWithOwner
             Rotating proxy traffic balance.
 
         Examples
@@ -648,9 +648,9 @@ class AsyncRotatingProxyClient:
 
     async def get_rotating_proxy_balance(
         self, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> RotatingProxyBalance:
+    ) -> RotatingProxyBalanceWithOwner:
         """
-        Returns rotating proxy traffic balance only. For account-level balances across products, use /v2/account/balances.
+        Returns rotating proxy traffic balance and the email of the account that owns the API key. For account-level balances across products, use /v2/account/balances.
 
         Parameters
         ----------
@@ -659,7 +659,7 @@ class AsyncRotatingProxyClient:
 
         Returns
         -------
-        RotatingProxyBalance
+        RotatingProxyBalanceWithOwner
             Rotating proxy traffic balance.
 
         Examples
